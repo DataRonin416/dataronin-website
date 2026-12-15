@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Answer</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Answers">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<title>Answers</title>
 <style>
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
@@ -13,136 +18,66 @@ body{display:flex;flex-direction:column;height:100dvh;color:#e8e8e8;
   font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:#1c1c1e;border:1px solid #333;border-radius:10px;
+  padding:7px 12px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+#status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;font-size:13px;line-height:1.35}
+#status.problem{background:#3b0d0d;color:#fecaca}
+#status.watching{color:#86efac}
+#status.stopped,#status.away{color:#8a8a8a}
+#smsg{flex:1 1 220px}
+#status button{font-size:13px;padding:5px 10px}
+main{flex:1;min-height:0;display:flex}
+#one{flex:1;min-width:0;display:flex;flex-direction:column}
 #top{position:relative;display:flex;justify-content:center;align-items:baseline;gap:8px;
-  min-height:76px;padding:10px 56px 0;white-space:nowrap}
+  min-height:70px;padding:8px 56px 0;white-space:nowrap}
 #lbl{font-size:25px;font-weight:800;color:#3a3a3a}
-#seq{font-size:min(56px,15vw);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#e8e8e8}
-#chip{align-self:center;font-size:13px;font-weight:800;color:#000;background:#22c55e;
-  border-radius:99px;padding:3px 9px}
-#conf{position:absolute;top:14px;right:16px;font-size:15px;color:#5a5a5a;font-variant-numeric:tabular-nums}
-#mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 12px}
+#pos{font-size:min(56px,13vw);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#chip{align-self:center;font-size:13px;font-weight:800;color:#000;background:#22c55e;border-radius:99px;padding:3px 9px}
+#conf{position:absolute;top:12px;right:16px;font-size:15px;color:#5a5a5a;font-variant-numeric:tabular-nums}
+#when{text-align:center;font-size:14px;color:#5a5a5a;font-variant-numeric:tabular-nums;min-height:18px}
+#mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 8px}
 #glyph{font-size:44vmin;font-weight:800;line-height:.8}
 #off{display:none;font-size:15vmin;font-weight:800;color:#2a2a2a;white-space:nowrap}
-#q{margin-top:5vmin;max-width:34em;max-height:11dvh;max-height:round(down,11dvh,18.2px);overflow:hidden;text-align:center;
-  font-size:13px;line-height:1.4;color:#4a4a4a;overflow-wrap:anywhere}
+#q{margin-top:5vmin;max-width:34em;max-height:11dvh;max-height:round(down,11dvh,18.2px);overflow:hidden;
+  text-align:center;font-size:13px;line-height:1.4;color:#4a4a4a;overflow-wrap:anywhere}
 body.off #glyph,body.off #q,body.off #conf,body.off #chip{display:none}
 body.off #off{display:block}
+#nav{display:flex;justify-content:center;align-items:center;gap:18px;padding:4px 0 10px}
+#nav button{font-size:26px;line-height:1;padding:6px 22px;border-radius:14px}
+#count{font-size:14px;color:#6a6a6a;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+#list{display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;border-left:1px solid #222;padding:6px 0}
+body.list #list{display:block;flex:0 0 min(46%,560px)}
+.row{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-bottom:1px solid #161616;cursor:pointer}
+.row.on{background:#151a15}
+.row b{flex:0 0 24px;font-size:22px;text-align:center}
+.row .n{display:flex;flex-direction:column;flex:0 0 76px;color:#8a8a8a;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.row .n small{font-size:11px;color:#5a5a5a}
+.row .t{color:#7a7a7a;font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical}
+#viewbtn{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));
+  font-size:12px;padding:5px 10px;color:#8a8a8a}
+@media (max-width:799px){body.list #one{display:none}body.list #list{flex:1;border-left:0}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
 #flash.on{opacity:1}
-#nav{text-align:center;padding:0 0 10px;font-size:13px;color:#3a3a3a;font-variant-numeric:tabular-nums}
-#nav.back{color:#8a8a8a}
 [hidden]{display:none!important}
 </style>
 </head>
 <body class="off">
-<div id="top"><span id="lbl" hidden>Q</span><span id="seq"></span><span id="chip" hidden></span><span id="conf"></span></div>
-<div id="mid"><div id="glyph"></div><div id="off">IDLE</div><p id="q"></p></div>
-<div id="nav" hidden></div>
+<div id="status" hidden><span id="smsg"></span>
+  <button id="retry" type="button">Retry</button><button id="snap" type="button">Take new snapshot</button></div>
+<main>
+  <section id="one">
+    <div id="top"><span id="lbl" hidden>Q</span><span id="pos"></span><span id="chip" hidden></span><span id="conf"></span></div>
+    <div id="when"></div>
+    <div id="mid"><div id="glyph"></div><div id="off">IDLE</div><p id="q"></p></div>
+    <div id="nav" hidden><button id="prev" type="button" aria-label="Previous answer">‹</button>
+      <span id="count"></span><button id="next" type="button" aria-label="Next answer">›</button></div>
+  </section>
+  <aside id="list" aria-label="All answers"></aside>
+</main>
+<button id="viewbtn" type="button">List</button>
 <div id="flash"></div>
-<script>
-// CONFIG: one line each. The bin id is not stored here: open the page as
-// .../questions/#<bin-id> and it replaces REPLACE_ME.
-const FEED = 'https://api.npoint.io/REPLACE_ME';
-const POLL_MS = 1500;
-
-{
-  const $ = id => document.getElementById(id);
-  const bin = location.hash.slice(1);
-  const url = /^[A-Za-z0-9_-]{6,64}$/.test(bin) ? FEED.replace('REPLACE_ME', bin) : FEED;
-  const calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : {matches: true};
-  const COLOR = c => c >= 0.85 ? '#22c55e' : c >= 0.6 ? '#f59e0b' : '#ef4444';
-  let last, fails = 0, down = false;
-
-  // Feed data is untrusted: coerce every field before it reaches the page.
-  function norm(d) {
-    if (!d || typeof d !== 'object' || Array.isArray(d)) d = {};
-    let c = parseFloat(d.confidence);
-    c = !isFinite(c) || c < 0 ? 0 : c > 1 ? c / 100 : c;
-    return {
-      key: d.ts == null ? 'none' : String(d.ts), seq: d.seq == null ? '' : String(d.seq).slice(0, 5),
-      answer: String(d.answer ?? '').trim().toUpperCase().charAt(0),
-      conf: Math.min(c, 1), q: d.question == null ? '' : String(d.question),
-      status: String(d.status ?? '').trim().toUpperCase(),
-      chosen: String(d.chosen ?? '').trim().toUpperCase().slice(0, 3),
-    };
-  }
-
-  // History: answers seen on this phone, oldest first. Swipe, tap the left or
-  // right third, or use the arrow keys to move; a new answer jumps to newest.
-  const KEY = 'sw_hist_' + bin, MAX = 50;
-  let hist = [];
-  try { hist = (JSON.parse(localStorage.getItem(KEY)) || []).map(norm).filter(r => r.answer).slice(-MAX); } catch (e) {}
-  let at = hist.length - 1;
-
-  function remember(r) {
-    if (!r.answer || r.status === 'IDLE' || hist.some(h => h.key === r.key)) return;
-    hist = hist.concat(r).slice(-MAX);
-    try { localStorage.setItem(KEY, JSON.stringify(hist.map(h => ({ts: h.key, seq: h.seq, answer: h.answer,
-      confidence: h.conf, question: h.q, status: h.status, chosen: h.chosen})))); } catch (e) {}
-  }
-
-  function setOff(word) { $('off').textContent = word; document.body.classList.toggle('off', !!word); }
-
-  function paint(r) {
-    const idle = !r.answer || r.status === 'IDLE', behind = at < hist.length - 1, n = $('nav');
-    $('seq').textContent = r.seq; $('lbl').hidden = !r.seq; $('chip').textContent = r.chosen;
-    $('chip').hidden = idle || r.status !== 'ANSWERED' || !r.chosen;
-    $('glyph').textContent = r.answer; $('glyph').style.color = COLOR(r.conf);
-    $('conf').textContent = idle ? '' : Math.round(r.conf * 100) + '%';
-    $('q').textContent = r.q;
-    setOff(idle ? 'IDLE' : '');
-    n.hidden = hist.length < 2;
-    n.textContent = (at > 0 ? '‹  ' : '   ') + (at + 1) + ' / ' + hist.length + (behind ? '  ›' : '   ');
-    n.classList.toggle('back', behind);
-  }
-
-  function go(step) {
-    if (!down && step && at + step >= 0 && at + step < hist.length) paint(hist[at += step]);
-  }
-
-  function flash() {
-    if (!calm.matches) { $('flash').classList.add('on'); setTimeout(() => $('flash').classList.remove('on'), 90); }
-  }
-
-  // Never throws: every failure is counted, three in a row show NO LINK.
-  async function poll() {
-    let timer;
-    try {
-      const ctl = new AbortController();
-      timer = setTimeout(() => ctl.abort(), 1200);
-      const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(url + sep + '_=' + Date.now(), {cache: 'no-store', signal: ctl.signal});
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const r = norm(await res.json());
-      fails = 0;
-      if (r.key === last && !down) return;
-      const fresh = r.key !== last, first = last === undefined;
-      last = r.key; down = false;
-      remember(r); at = hist.length - 1;
-      paint(r);
-      if (fresh && !first) flash();
-    } catch (e) {
-      fails += 1;
-      if (fails >= 3 && !down) { down = true; setOff('NO LINK'); $('nav').hidden = true; }
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  const side = x => x < innerWidth / 3 ? -1 : x > innerWidth * 2 / 3 ? 1 : 0;
-  let x0 = null;
-  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
-  addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    go(Math.abs(dx) > 40 ? (dx > 0 ? -1 : 1) : side(x0));
-    x0 = null;
-    e.preventDefault();  // no synthetic click after a touch
-  });
-  addEventListener('click', e => go(side(e.clientX)));
-  addEventListener('keydown', e => go(e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0));
-  (async function loop() { await poll(); setTimeout(loop, POLL_MS); })();
-}
-</script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
