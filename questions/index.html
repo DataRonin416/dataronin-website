@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Answer</title>
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;color:#e8e8e8;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+#top{position:relative;display:flex;justify-content:center;align-items:baseline;gap:8px;
+  min-height:76px;padding:10px 56px 0;white-space:nowrap}
+#lbl{font-size:25px;font-weight:800;color:#3a3a3a}
+#seq{font-size:min(56px,15vw);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#e8e8e8}
+#chip{align-self:center;font-size:13px;font-weight:800;color:#000;background:#22c55e;
+  border-radius:99px;padding:3px 9px}
+#conf{position:absolute;top:14px;right:16px;font-size:15px;color:#5a5a5a;font-variant-numeric:tabular-nums}
+#mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 12px}
+#glyph{font-size:44vmin;font-weight:800;line-height:.8}
+#off{display:none;font-size:15vmin;font-weight:800;color:#2a2a2a;white-space:nowrap}
+#q{margin-top:5vmin;max-width:34em;max-height:11dvh;max-height:round(down,11dvh,18.2px);overflow:hidden;text-align:center;
+  font-size:13px;line-height:1.4;color:#4a4a4a;overflow-wrap:anywhere}
+body.off #glyph,body.off #q,body.off #conf,body.off #chip{display:none}
+body.off #off{display:block}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="off">
+<div id="top"><span id="lbl" hidden>Q</span><span id="seq"></span><span id="chip" hidden></span><span id="conf"></span></div>
+<div id="mid"><div id="glyph"></div><div id="off">IDLE</div><p id="q"></p></div>
+<div id="flash"></div>
+<script>
+// CONFIG: one line each. The bin id is not stored here: open the page as
+// .../questions/#<bin-id> and it replaces REPLACE_ME.
+const FEED = 'https://api.npoint.io/REPLACE_ME';
+const POLL_MS = 1500;
+
+{
+  const $ = id => document.getElementById(id);
+  const bin = location.hash.slice(1);
+  const url = /^[A-Za-z0-9_-]{6,64}$/.test(bin) ? FEED.replace('REPLACE_ME', bin) : FEED;
+  const calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : {matches: true};
+  const COLOR = c => c >= 0.85 ? '#22c55e' : c >= 0.6 ? '#f59e0b' : '#ef4444';
+  let last, fails = 0, down = false;
+
+  // Feed data is untrusted: coerce every field before it reaches the page.
+  function norm(d) {
+    if (!d || typeof d !== 'object' || Array.isArray(d)) d = {};
+    let c = parseFloat(d.confidence);
+    if (!isFinite(c) || c < 0) c = 0;
+    if (c > 1) c /= 100;
+    const status = String(d.status ?? '').trim().toUpperCase();
+    return {
+      key: d.ts == null ? 'none' : String(d.ts),
+      seq: d.seq == null ? '' : String(d.seq).slice(0, 5),
+      answer: String(d.answer ?? '').trim().toUpperCase().charAt(0),
+      conf: Math.min(c, 1),
+      q: d.question == null ? '' : String(d.question),
+      status,
+      chosen: String(d.chosen ?? '').trim().toUpperCase().slice(0, 3),
+    };
+  }
+
+  function setOff(word) {
+    $('off').textContent = word;
+    document.body.classList.toggle('off', !!word);
+  }
+
+  function paint(r) {
+    const idle = !r.answer || r.status === 'IDLE';
+    $('seq').textContent = r.seq;
+    $('lbl').hidden = !r.seq;
+    $('chip').textContent = r.chosen;
+    $('chip').hidden = idle || r.status !== 'ANSWERED' || !r.chosen;
+    $('glyph').textContent = r.answer;
+    $('glyph').style.color = COLOR(r.conf);
+    $('conf').textContent = idle ? '' : Math.round(r.conf * 100) + '%';
+    $('q').textContent = r.q;
+    setOff(idle ? 'IDLE' : '');
+  }
+
+  function flash() {
+    if (calm.matches) return;
+    const f = $('flash');
+    f.classList.add('on');
+    setTimeout(() => f.classList.remove('on'), 90);
+  }
+
+  // Never throws: every failure is counted, three in a row show NO LINK.
+  async function poll() {
+    let timer;
+    try {
+      const ctl = new AbortController();
+      timer = setTimeout(() => ctl.abort(), 1200);
+      const sep = url.includes('?') ? '&' : '?';
+      const res = await fetch(url + sep + '_=' + Date.now(), {cache: 'no-store', signal: ctl.signal});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const r = norm(await res.json());
+      fails = 0;
+      if (r.key === last && !down) return;
+      const fresh = r.key !== last;
+      const first = last === undefined;
+      last = r.key;
+      down = false;
+      paint(r);
+      if (fresh && !first) flash();
+    } catch (e) {
+      fails += 1;
+      if (fails >= 3 && !down) { down = true; setOff('NO LINK'); }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function loop() {
+    await poll();
+    setTimeout(loop, POLL_MS);
+  }
+  loop();
+}
+</script>
+</body>
+</html>
