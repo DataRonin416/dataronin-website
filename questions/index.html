@@ -29,12 +29,15 @@ body.off #glyph,body.off #q,body.off #conf,body.off #chip{display:none}
 body.off #off{display:block}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
 #flash.on{opacity:1}
+#nav{text-align:center;padding:0 0 10px;font-size:13px;color:#3a3a3a;font-variant-numeric:tabular-nums}
+#nav.back{color:#8a8a8a}
 [hidden]{display:none!important}
 </style>
 </head>
 <body class="off">
 <div id="top"><span id="lbl" hidden>Q</span><span id="seq"></span><span id="chip" hidden></span><span id="conf"></span></div>
 <div id="mid"><div id="glyph"></div><div id="off">IDLE</div><p id="q"></p></div>
+<div id="nav" hidden></div>
 <div id="flash"></div>
 <script>
 // CONFIG: one line each. The bin id is not stored here: open the page as
@@ -54,43 +57,51 @@ const POLL_MS = 1500;
   function norm(d) {
     if (!d || typeof d !== 'object' || Array.isArray(d)) d = {};
     let c = parseFloat(d.confidence);
-    if (!isFinite(c) || c < 0) c = 0;
-    if (c > 1) c /= 100;
-    const status = String(d.status ?? '').trim().toUpperCase();
+    c = !isFinite(c) || c < 0 ? 0 : c > 1 ? c / 100 : c;
     return {
-      key: d.ts == null ? 'none' : String(d.ts),
-      seq: d.seq == null ? '' : String(d.seq).slice(0, 5),
+      key: d.ts == null ? 'none' : String(d.ts), seq: d.seq == null ? '' : String(d.seq).slice(0, 5),
       answer: String(d.answer ?? '').trim().toUpperCase().charAt(0),
-      conf: Math.min(c, 1),
-      q: d.question == null ? '' : String(d.question),
-      status,
+      conf: Math.min(c, 1), q: d.question == null ? '' : String(d.question),
+      status: String(d.status ?? '').trim().toUpperCase(),
       chosen: String(d.chosen ?? '').trim().toUpperCase().slice(0, 3),
     };
   }
 
-  function setOff(word) {
-    $('off').textContent = word;
-    document.body.classList.toggle('off', !!word);
+  // History: answers seen on this phone, oldest first. Swipe, tap the left or
+  // right third, or use the arrow keys to move; a new answer jumps to newest.
+  const KEY = 'sw_hist_' + bin, MAX = 50;
+  let hist = [];
+  try { hist = (JSON.parse(localStorage.getItem(KEY)) || []).map(norm).filter(r => r.answer).slice(-MAX); } catch (e) {}
+  let at = hist.length - 1;
+
+  function remember(r) {
+    if (!r.answer || r.status === 'IDLE' || hist.some(h => h.key === r.key)) return;
+    hist = hist.concat(r).slice(-MAX);
+    try { localStorage.setItem(KEY, JSON.stringify(hist.map(h => ({ts: h.key, seq: h.seq, answer: h.answer,
+      confidence: h.conf, question: h.q, status: h.status, chosen: h.chosen})))); } catch (e) {}
   }
 
+  function setOff(word) { $('off').textContent = word; document.body.classList.toggle('off', !!word); }
+
   function paint(r) {
-    const idle = !r.answer || r.status === 'IDLE';
-    $('seq').textContent = r.seq;
-    $('lbl').hidden = !r.seq;
-    $('chip').textContent = r.chosen;
+    const idle = !r.answer || r.status === 'IDLE', behind = at < hist.length - 1, n = $('nav');
+    $('seq').textContent = r.seq; $('lbl').hidden = !r.seq; $('chip').textContent = r.chosen;
     $('chip').hidden = idle || r.status !== 'ANSWERED' || !r.chosen;
-    $('glyph').textContent = r.answer;
-    $('glyph').style.color = COLOR(r.conf);
+    $('glyph').textContent = r.answer; $('glyph').style.color = COLOR(r.conf);
     $('conf').textContent = idle ? '' : Math.round(r.conf * 100) + '%';
     $('q').textContent = r.q;
     setOff(idle ? 'IDLE' : '');
+    n.hidden = hist.length < 2;
+    n.textContent = (at > 0 ? '‹  ' : '   ') + (at + 1) + ' / ' + hist.length + (behind ? '  ›' : '   ');
+    n.classList.toggle('back', behind);
+  }
+
+  function go(step) {
+    if (!down && step && at + step >= 0 && at + step < hist.length) paint(hist[at += step]);
   }
 
   function flash() {
-    if (calm.matches) return;
-    const f = $('flash');
-    f.classList.add('on');
-    setTimeout(() => f.classList.remove('on'), 90);
+    if (!calm.matches) { $('flash').classList.add('on'); setTimeout(() => $('flash').classList.remove('on'), 90); }
   }
 
   // Never throws: every failure is counted, three in a row show NO LINK.
@@ -105,25 +116,32 @@ const POLL_MS = 1500;
       const r = norm(await res.json());
       fails = 0;
       if (r.key === last && !down) return;
-      const fresh = r.key !== last;
-      const first = last === undefined;
-      last = r.key;
-      down = false;
+      const fresh = r.key !== last, first = last === undefined;
+      last = r.key; down = false;
+      remember(r); at = hist.length - 1;
       paint(r);
       if (fresh && !first) flash();
     } catch (e) {
       fails += 1;
-      if (fails >= 3 && !down) { down = true; setOff('NO LINK'); }
+      if (fails >= 3 && !down) { down = true; setOff('NO LINK'); $('nav').hidden = true; }
     } finally {
       clearTimeout(timer);
     }
   }
 
-  async function loop() {
-    await poll();
-    setTimeout(loop, POLL_MS);
-  }
-  loop();
+  const side = x => x < innerWidth / 3 ? -1 : x > innerWidth * 2 / 3 ? 1 : 0;
+  let x0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+  addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    go(Math.abs(dx) > 40 ? (dx > 0 ? -1 : 1) : side(x0));
+    x0 = null;
+    e.preventDefault();  // no synthetic click after a touch
+  });
+  addEventListener('click', e => go(side(e.clientX)));
+  addEventListener('keydown', e => go(e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0));
+  (async function loop() { await poll(); setTimeout(loop, POLL_MS); })();
 }
 </script>
 </body>
