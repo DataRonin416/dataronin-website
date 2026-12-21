@@ -8,19 +8,55 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Bricolage+Grotesque:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 img,svg{display:block}
 a{text-decoration:none;color:inherit}
 ul{list-style:none}
 :root{
-  --gold:#E8A800; --amber:#D49600; --indigo:#1C1A2E; --violet:#2E2850;
-  --midv:#4A4268; --ember:#E8420A; --ink:#100F18; --cream:#FFF6E0;
-  --palev:#C8C2E0; --bd-gold:rgba(16,15,24,0.13); --bd-dark:rgba(232,168,0,0.18);
-  --font-d:'Unbounded',sans-serif; --font-h:'Bricolage Grotesque',sans-serif;
-  --font-b:'Space Grotesk',sans-serif; --font-m:'Space Mono',monospace;
-  --r-btn:6px; --r-card:10px;
+  /* Option B2 — Sovereign Deep. Contrast measured against --bg-primary. */
+  --bg-primary:   #122A66;  /* Sovereign Deep                 */
+  --bg-surface:   #193676;  /* Regent lift                    */
+  --bg-deepest:   #0A1436;  /* Footer, nav scrim, deep bands   */
+  --text-h1:      #FFF6E0;  /* 12.60:1  AAA                   */
+  --text-body:    #B9C4E8;  /*  7.83:1  AAA                   */
+  --text-muted:   #A5B2DA;  /*  6.44:1  AA+                   */
+  --accent:       #E8A800;  /*  6.48:1  AA+                   */
+  --accent-bright:#F5C842;  /*  8.54:1  AAA                   */
+  --on-accent:    #0A1436;  /*  8.60:1  AAA  text on gold      */
+  --on-light-accent:#7A5600;/* Deep Brass on white    6.65:1   */
+
+  /* Light bands — contrast measured against --bg-light #FFF6E0  */
+  --bg-light:        #FFFFFF;  /* Pure white surface            */
+  --text-on-light-h: #0A1436;  /* 18.01:1  AAA  headings        */
+  --text-on-light-b: #122A66;  /* 13.56:1  AAA  body            */
+  --text-on-light-m: #4A5A8C;  /*  6.71:1  AA+  muted           */
+  --card-on-light:   rgba(10,20,54,0.040);
+  --card-on-light-hi:rgba(10,20,54,0.075);
+  --bd-on-light:     rgba(10,20,54,0.14);
+
+  /* Legacy aliases — kept so untouched rules still resolve.   */
+  --gold:   var(--accent);
+  --cream:  var(--text-h1);
+  --palev:  var(--text-body);
+  --violet: var(--text-body);
+  --midv:   var(--text-muted);
+  --indigo: var(--bg-surface);
+  --ink:    var(--bg-deepest);
+  --ember:  var(--accent-bright);
+
+  --card-fill:      rgba(255,255,255,0.045);
+  --card-fill-hi:   rgba(255,255,255,0.075);
+  --bd-gold: rgba(232,168,0,0.16);
+  --bd-dark: rgba(232,168,0,0.18);
+
+  --font-d: 'Bricolage Grotesque',Georgia,serif;
+  --font-h: 'Bricolage Grotesque',Georgia,serif;
+  --font-b: 'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;
+  --font-m: 'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  --r-btn: 6px;
+  --r-card: 10px;
 }
 html{scroll-behavior:smooth}
 body{background:var(--gold);color:var(--indigo);font-family:var(--font-b);font-size:16px;line-height:1.7;overflow-x:hidden}
@@ -80,6 +116,41 @@ footer{background:var(--ink);color:var(--palev);padding:44px 0 30px;font-size:.8
 .footer-links{display:flex;gap:22px;flex-wrap:wrap}
 .footer-link:hover{color:var(--cream)}
 .footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1160px;margin:26px auto 0;padding:18px 28px 0;border-top:1px solid rgba(200,194,224,.2)}
+
+/* ── SOVEREIGN DEEP RESTYLE — matches homepage ─────────────── */
+body{background:var(--bg-primary);color:var(--text-body)}
+h1,h2,h3{color:var(--text-h1)}
+.section-eye{color:var(--accent)}
+.lead{color:var(--text-body)}
+.updated{color:var(--text-muted)}
+nav{background:rgba(10,20,54,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd-gold)}
+.nav-link{color:var(--text-body)}
+.nav-link:hover{color:var(--accent-bright)}
+.nav-cta,.btn-primary,.cta .btn-primary{background:var(--accent);color:var(--on-accent)}
+.nav-cta:hover,.btn-primary:hover,.cta .btn-primary:hover{background:var(--accent-bright);color:var(--on-accent)}
+.btn-outline{border-color:var(--accent);color:var(--accent)}
+.btn-outline:hover{background:var(--accent);color:var(--on-accent)}
+.card{background:var(--card-fill);border-color:var(--bd-gold)}
+.card p,ul.check li,td{color:var(--text-body)}
+td.k,td.good{color:var(--text-h1)}
+.num,.tag,.note,thead th,td.bad{color:var(--text-muted)}
+th,td{border-bottom-color:var(--bd-gold)}
+ul.check li::before{color:var(--accent)}
+.card.hi{border-color:var(--accent)}
+.dark{background:var(--bg-surface);color:var(--text-h1)}
+.dark .section-eye{color:var(--accent)}
+.dark .lead,.dark .card p,.dark .num,.dark .tag,.dark ul.check li,.dark .note{color:var(--text-body)}
+.dark .card{background:var(--card-fill-hi);border-color:var(--bd-dark)}
+.cta{background:var(--bg-deepest);color:var(--text-h1)}
+.cta .section-eye{color:var(--accent)}
+.cta .lead{color:var(--text-body)}
+footer{background:var(--bg-deepest);color:var(--text-muted)}
+.footer-link:hover{color:var(--accent)}
+.footer-bottom{border-top-color:var(--bd-gold)}
+.prose{background:var(--bg-light);border-color:var(--bd-on-light);color:var(--text-on-light-b)}
+.prose h2,.prose h3{color:var(--text-on-light-h)}
+.prose p,.prose li{color:var(--text-on-light-b)}
+.prose a{color:var(--on-light-accent)}
 </style>
 </head>
 <body>
@@ -89,14 +160,14 @@ footer{background:var(--ink);color:var(--palev);padding:44px 0 30px;font-size:.8
     <a href="../" aria-label="Data Ronin home">
       <svg height="44" viewBox="0 0 290 48" xmlns="http://www.w3.org/2000/svg">
         <g transform="scale(0.3034) translate(-81,-277)">
-          <path fill="#E8420A" d="M201.277,299.442 L186.867,285.032 L172.452,299.447 L186.862,313.857 Z"/>
-          <path fill="#E8420A" d="M252.356,302.150 L186.861,367.655 L121.367,302.150 C115.957,296.751 115.957,287.984 121.367,282.574 L125.991,277.950 L186.861,338.831 L247.731,277.950 L252.356,282.574 C257.766,287.984 257.766,296.751 252.356,302.150 Z"/>
-          <path fill="#E8420A" d="M147.172,353.547 L106.943,393.776 C100.692,400.027 90.556,400.027 84.304,393.776 L81.217,390.689 L132.771,339.134 Z"/>
-          <path fill="#E8420A" d="M186.862,393.228 L168.248,374.615 C162.308,368.674 152.677,368.674 146.737,374.614 L143.081,378.269 L186.862,422.049 L230.643,378.268 L226.989,374.614 C221.049,368.673 211.417,368.673 205.476,374.614 Z"/>
-          <path fill="#E8420A" d="M292.518,390.689 L289.431,393.776 C283.179,400.027 273.043,400.027 266.791,393.776 L226.552,353.536 L240.964,339.124 Z"/>
+          <path fill="#E8A800" d="M201.277,299.442 L186.867,285.032 L172.452,299.447 L186.862,313.857 Z"/>
+          <path fill="#E8A800" d="M252.356,302.150 L186.861,367.655 L121.367,302.150 C115.957,296.751 115.957,287.984 121.367,282.574 L125.991,277.950 L186.861,338.831 L247.731,277.950 L252.356,282.574 C257.766,287.984 257.766,296.751 252.356,302.150 Z"/>
+          <path fill="#E8A800" d="M147.172,353.547 L106.943,393.776 C100.692,400.027 90.556,400.027 84.304,393.776 L81.217,390.689 L132.771,339.134 Z"/>
+          <path fill="#E8A800" d="M186.862,393.228 L168.248,374.615 C162.308,368.674 152.677,368.674 146.737,374.614 L143.081,378.269 L186.862,422.049 L230.643,378.268 L226.989,374.614 C221.049,368.673 211.417,368.673 205.476,374.614 Z"/>
+          <path fill="#E8A800" d="M292.518,390.689 L289.431,393.776 C283.179,400.027 273.043,400.027 266.791,393.776 L226.552,353.536 L240.964,339.124 Z"/>
         </g>
-        <text x="80" y="23" font-family="'Unbounded',sans-serif" font-weight="800" font-size="19" fill="#1C1A2E" letter-spacing="-0.5">Data Ronin</text>
-        <text x="81" y="40" font-family="'Space Mono',monospace" font-weight="700" font-size="10" fill="#E8420A" letter-spacing="2.8">DATA DESIGN AI</text>
+        <text x="80" y="23" font-family="'Bricolage Grotesque',Georgia,serif" font-weight="800" font-size="19" fill="#FFF6E0" letter-spacing="-0.5">Data Ronin</text>
+        <text x="81" y="40" font-family="'IBM Plex Mono',monospace" font-weight="700" font-size="10" fill="#E8A800" letter-spacing="2.8">DATA DESIGN AI</text>
       </svg>
     </a>
     <div class="nav-links">

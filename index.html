@@ -9,7 +9,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Bricolage+Grotesque:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── RESET ───────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -20,21 +20,46 @@ ul{list-style:none}
 
 /* ── TOKENS ──────────────────────────────────────────────────── */
 :root{
-  --gold:   #E8A800;
-  --amber:  #D49600;
-  --indigo: #1C1A2E;
-  --violet: #2E2850;
-  --midv:   #4A4268;
-  --ember:  #E8420A;
-  --ink:    #100F18;
-  --cream:  #FFF6E0;
-  --palev:  #C8C2E0;
-  --bd-gold: rgba(16,15,24,0.13);
+  /* Option B2 — Sovereign Deep. Contrast measured against --bg-primary. */
+  --bg-primary:   #122A66;  /* Sovereign Deep                 */
+  --bg-surface:   #193676;  /* Regent lift                    */
+  --bg-deepest:   #0A1436;  /* Footer, nav scrim, deep bands   */
+  --text-h1:      #FFF6E0;  /* 12.60:1  AAA                   */
+  --text-body:    #B9C4E8;  /*  7.83:1  AAA                   */
+  --text-muted:   #A5B2DA;  /*  6.44:1  AA+                   */
+  --accent:       #E8A800;  /*  6.48:1  AA+                   */
+  --accent-bright:#F5C842;  /*  8.54:1  AAA                   */
+  --on-accent:    #0A1436;  /*  8.60:1  AAA  text on gold      */
+  --on-light-accent:#7A5600;/* Deep Brass on white    6.65:1   */
+
+  /* Light bands — contrast measured against --bg-light #FFF6E0  */
+  --bg-light:        #FFFFFF;  /* Pure white surface            */
+  --text-on-light-h: #0A1436;  /* 18.01:1  AAA  headings        */
+  --text-on-light-b: #122A66;  /* 13.56:1  AAA  body            */
+  --text-on-light-m: #4A5A8C;  /*  6.71:1  AA+  muted           */
+  --card-on-light:   rgba(10,20,54,0.040);
+  --card-on-light-hi:rgba(10,20,54,0.075);
+  --bd-on-light:     rgba(10,20,54,0.14);
+
+  /* Legacy aliases — kept so untouched rules still resolve.   */
+  --gold:   var(--accent);
+  --cream:  var(--text-h1);
+  --palev:  var(--text-body);
+  --violet: var(--text-body);
+  --midv:   var(--text-muted);
+  --indigo: var(--bg-surface);
+  --ink:    var(--bg-deepest);
+  --ember:  var(--accent-bright);
+
+  --card-fill:      rgba(255,255,255,0.045);
+  --card-fill-hi:   rgba(255,255,255,0.075);
+  --bd-gold: rgba(232,168,0,0.16);
   --bd-dark: rgba(232,168,0,0.18);
-  --font-d: 'Unbounded',sans-serif;
-  --font-h: 'Bricolage Grotesque',sans-serif;
-  --font-b: 'Space Grotesk',sans-serif;
-  --font-m: 'Space Mono',monospace;
+
+  --font-d: 'Bricolage Grotesque',Georgia,serif;
+  --font-h: 'Bricolage Grotesque',Georgia,serif;
+  --font-b: 'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;
+  --font-m: 'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
   --r-btn: 6px;
   --r-card: 10px;
 }
@@ -42,8 +67,8 @@ ul{list-style:none}
 /* ── BASE ────────────────────────────────────────────────────── */
 html{scroll-behavior:smooth}
 body{
-  background:var(--gold);
-  color:var(--indigo);
+  background:var(--bg-primary);
+  color:var(--text-body);
   font-family:var(--font-b);
   font-size:16px;
   line-height:1.7;
@@ -52,7 +77,7 @@ body{
 
 /* ── LOADER ──────────────────────────────────────────────────── */
 #loader{
-  position:fixed;inset:0;background:var(--gold);
+  position:fixed;inset:0;background:var(--bg-primary);
   z-index:9999;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
   transition:opacity .45s ease;
@@ -61,7 +86,7 @@ body{
 .loader-ronin{
   display:flex;flex-direction:column;align-items:center;gap:18px;
 }
-.loader-ronin svg{filter:drop-shadow(0 4px 16px rgba(16,15,24,0.2));overflow:visible}
+.loader-ronin svg{filter:drop-shadow(0 6px 20px rgba(10,20,54,0.55));overflow:visible}
 /* Fierce sword slash — full overhead strike */
 .sword-arm{
   transform-origin:122px 58px;
@@ -108,12 +133,12 @@ body{
 }
 .loader-word{
   font-family:var(--font-d);font-weight:800;font-size:17px;
-  letter-spacing:.2em;color:var(--ember);
+  letter-spacing:.2em;color:var(--accent);
   animation:text-pulse 2s ease-in-out infinite;
 }
 @keyframes text-pulse{0%,100%{opacity:1}50%{opacity:.65}}
-.loader-bar{width:150px;height:3px;background:rgba(28,26,46,0.12);border-radius:2px;overflow:hidden}
-.loader-fill{height:100%;width:0%;background:var(--ember);border-radius:2px;
+.loader-bar{width:150px;height:3px;background:rgba(255,246,224,0.14);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;width:0%;background:var(--accent);border-radius:2px;
   animation:grow-bar 2.4s ease-in-out infinite}
 @keyframes grow-bar{0%{width:0%;opacity:1}80%{width:100%;opacity:1}100%{width:100%;opacity:0}}
 
@@ -125,41 +150,41 @@ nav{
   transition:background .3s,backdrop-filter .3s,box-shadow .3s;
 }
 nav.scrolled{
-  background:rgba(28,26,46,0.92);
+  background:rgba(10,20,54,0.94);
   backdrop-filter:blur(8px);
-  box-shadow:0 1px 0 rgba(16,15,24,0.2);
+  box-shadow:0 1px 0 rgba(232,168,0,0.16);
 }
 .nav-logo svg{height:48px;width:auto}
 .nav-links{display:flex;align-items:center;gap:28px}
 .nav-link{
   font-family:var(--font-b);font-weight:600;font-size:13px;
-  color:var(--cream);letter-spacing:.04em;
+  color:var(--text-h1);letter-spacing:.04em;
   position:relative;padding-bottom:2px;
   transition:color .2s;
 }
 .nav-link::after{
   content:'';position:absolute;bottom:0;left:0;right:0;
-  height:2px;background:var(--ember);
+  height:2px;background:var(--accent);
   transform:scaleX(0);transform-origin:center;
   transition:transform .25s cubic-bezier(.4,0,.2,1);
 }
-.nav-link:hover{color:var(--ember)}
+.nav-link:hover{color:var(--accent-bright)}
 .nav-link:hover::after{transform:scaleX(1)}
 .nav-cta{
   font-family:var(--font-b);font-weight:700;font-size:12px;
   letter-spacing:.08em;text-transform:uppercase;
-  background:var(--gold);color:var(--indigo);
+  background:var(--accent);color:var(--on-accent);
   padding:9px 20px;border-radius:var(--r-btn);
   transition:background .2s,color .2s,transform .15s;
   animation:nav-cta-pulse 3s ease-in-out infinite;
 }
 @keyframes nav-cta-pulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(28,26,46,.4)}
-  70%{box-shadow:0 0 0 8px rgba(28,26,46,0)}
+  0%,100%{box-shadow:0 0 0 0 rgba(232,168,0,.45)}
+  70%{box-shadow:0 0 0 8px rgba(232,168,0,0)}
 }
-.nav-cta:hover{background:var(--ember);color:var(--cream);animation:none;transform:translateY(-1px)}
+.nav-cta:hover{background:var(--accent-bright);color:var(--on-accent);animation:none;transform:translateY(-1px)}
 .hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
-.hamburger span{width:22px;height:2px;background:var(--indigo);border-radius:2px;transition:.3s}
+.hamburger span{width:22px;height:2px;background:var(--text-h1);border-radius:2px;transition:.3s}
 
 /* ── HERO ────────────────────────────────────────────────────── */
 .hero{
@@ -178,7 +203,7 @@ nav.scrolled{
 }
 .hero-overlay{
   position:absolute;inset:0;
-  background:rgba(28,26,46,0.72);
+  background:rgba(10,20,54,0.78);
   z-index:1;
 }
 .hero-content{
@@ -191,18 +216,18 @@ nav.scrolled{
 .hero-eyebrow{
   font-family:var(--font-m);font-size:12px;font-weight:700;
   letter-spacing:.24em;text-transform:uppercase;
-  color:var(--ember);margin-bottom:14px;
+  color:var(--accent);margin-bottom:14px;
   opacity:0;animation:fade-up .6s .2s forwards;
 }
 .hero-h1{
   font-family:var(--font-d);font-weight:800;font-size:clamp(38px,5vw,62px);
-  color:var(--cream);letter-spacing:-.02em;line-height:1.05;
+  color:var(--text-h1);letter-spacing:-.03em;line-height:1.02;
   margin-bottom:18px;
   opacity:0;animation:fade-up .7s .35s forwards;
 }
-.hero-h1 em{color:var(--gold);font-style:normal}
+.hero-h1 em{color:var(--accent);font-style:normal}
 .hero-body{
-  font-size:16px;color:var(--palev);line-height:1.75;
+  font-size:16px;color:var(--text-body);line-height:1.75;
   max-width:480px;margin-bottom:32px;
   opacity:0;animation:fade-up .7s .5s forwards;
 }
@@ -213,23 +238,23 @@ nav.scrolled{
 .btn-primary{
   font-family:var(--font-b);font-weight:700;font-size:12px;
   letter-spacing:.08em;text-transform:uppercase;
-  background:var(--gold);color:var(--indigo);
+  background:var(--accent);color:var(--on-accent);
   padding:12px 28px;border-radius:var(--r-btn);
   transition:background .2s,color .2s,transform .15s;
   display:inline-flex;align-items:center;gap:6px;
 }
-.btn-primary:hover{background:var(--ember);color:var(--cream);transform:translateY(-1px)}
+.btn-primary:hover{background:var(--accent-bright);color:var(--on-accent);transform:translateY(-1px)}
 .btn-primary .arrow{transition:transform .2s}
 .btn-primary:hover .arrow{transform:translateX(4px)}
 .btn-outline{
   font-family:var(--font-b);font-weight:700;font-size:12px;
   letter-spacing:.08em;text-transform:uppercase;
-  background:transparent;color:var(--cream);
-  border:2px solid var(--cream);
+  background:transparent;color:var(--text-h1);
+  border:2px solid var(--text-h1);
   padding:12px 28px;border-radius:var(--r-btn);
   transition:background .2s,color .2s,border-color .2s;
 }
-.btn-outline:hover{background:var(--gold);color:var(--indigo);border-color:var(--gold)}
+.btn-outline:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
 /* Hero stats */
 .hero-stats{
@@ -240,35 +265,35 @@ nav.scrolled{
 .stat-item{}
 .stat-num{
   font-family:var(--font-m);font-weight:700;font-size:26px;
-  color:var(--ember);line-height:1;
+  color:var(--accent-bright);line-height:1;
 }
 .stat-label{
-  font-size:10px;font-weight:600;color:var(--palev);
+  font-size:10px;font-weight:600;color:var(--text-muted);
   letter-spacing:.1em;text-transform:uppercase;margin-top:3px;
 }
 
 /* Hero right panel */
 .hero-panel{
-  background:rgba(28,26,46,0.88);
-  border:1px solid rgba(232,168,0,.2);
+  background:rgba(10,20,54,0.86);
+  border:1px solid rgba(232,168,0,.24);
   border-radius:14px;padding:32px 28px;
   opacity:0;animation:fade-up .8s .45s forwards;
 }
 .hp-eye{
   font-family:var(--font-m);font-size:11px;font-weight:700;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--ember);margin-bottom:18px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:18px;
 }
 .hp-services{display:flex;flex-direction:column;gap:12px}
 .hp-service{
   display:flex;align-items:center;gap:14px;padding:12px 14px;
-  background:rgba(232,168,0,.07);border:1px solid rgba(232,168,0,.12);
+  background:rgba(232,168,0,.08);border:1px solid rgba(232,168,0,.16);
   border-radius:8px;transition:border-color .2s,background .2s;
 }
-.hp-service:hover{border-color:var(--ember);background:rgba(232,66,10,.07)}
+.hp-service:hover{border-color:var(--accent);background:rgba(232,168,0,.14)}
 .hp-icon{flex-shrink:0}
 .hp-text{}
-.hp-name{font-size:13px;font-weight:700;color:var(--cream);line-height:1.2;margin-bottom:2px}
-.hp-sub{font-size:11px;color:var(--palev);line-height:1.4}
+.hp-name{font-size:13px;font-weight:700;color:var(--text-h1);line-height:1.2;margin-bottom:2px}
+.hp-sub{font-size:11px;color:var(--text-muted);line-height:1.4}
 
 @keyframes fade-up{
   from{opacity:0;transform:translateY(18px)}
@@ -280,17 +305,17 @@ section{padding:96px 40px}
 .container{max-width:1160px;margin:0 auto}
 .section-eye{
   font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--ember);margin-bottom:8px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:8px;
 }
 .section-h2{
-  font-family:var(--font-h);font-weight:800;
+  font-family:var(--font-h);font-weight:700;
   font-size:clamp(28px,3.5vw,42px);
-  color:var(--indigo);letter-spacing:-.01em;line-height:1.1;
+  color:var(--text-h1);letter-spacing:-.02em;line-height:1.1;
   margin-bottom:14px;
 }
-.section-h2 em{color:var(--ember);font-style:normal}
+.section-h2 em{color:var(--accent);font-style:normal}
 .section-lead{
-  font-size:16px;color:var(--violet);line-height:1.75;
+  font-size:16px;color:var(--text-body);line-height:1.75;
   max-width:640px;margin-bottom:56px;
 }
 
@@ -306,7 +331,7 @@ section{padding:96px 40px}
 
 /* ── ABOUT STRIP ─────────────────────────────────────────────── */
 .about-strip{
-  background:var(--indigo);padding:56px 40px;
+  background:var(--bg-deepest);padding:56px 40px;
 }
 .about-inner{
   max-width:1160px;margin:0 auto;
@@ -314,174 +339,174 @@ section{padding:96px 40px}
 }
 .about-h2{
   font-family:var(--font-h);font-weight:800;font-size:clamp(24px,3vw,36px);
-  color:var(--cream);letter-spacing:-.01em;line-height:1.15;margin-bottom:16px;
+  color:var(--text-h1);letter-spacing:-.02em;line-height:1.15;margin-bottom:16px;
 }
-.about-h2 em{color:var(--gold);font-style:normal}
-.about-body{font-size:15px;color:var(--palev);line-height:1.75}
+.about-h2 em{color:var(--accent);font-style:normal}
+.about-body{font-size:15px;color:var(--text-body);line-height:1.75}
 .about-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .pill{
   font-family:var(--font-m);font-size:10px;letter-spacing:.1em;
   text-transform:uppercase;padding:6px 14px;border-radius:20px;
-  border:1px solid rgba(232,168,0,.3);color:var(--gold);
-  background:rgba(232,168,0,.08);
+  border:1px solid rgba(232,168,0,.32);color:var(--accent);
+  background:rgba(232,168,0,.10);
 }
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .about-card{
-  background:rgba(232,168,0,.07);border:1px solid rgba(232,168,0,.14);
+  background:rgba(232,168,0,.08);border:1px solid rgba(232,168,0,.18);
   border-radius:var(--r-card);padding:18px;
 }
 .ac-num{
   font-family:var(--font-m);font-weight:700;font-size:28px;
-  color:var(--ember);line-height:1;margin-bottom:4px;
+  color:var(--accent-bright);line-height:1;margin-bottom:4px;
 }
-.ac-label{font-size:12px;color:var(--palev);letter-spacing:.05em}
+.ac-label{font-size:12px;color:var(--text-muted);letter-spacing:.05em}
 
 /* ── SERVICES ────────────────────────────────────────────────── */
-.services-section{background:var(--gold)}
+.services-section{background:var(--bg-primary)}
 .services-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
   gap:16px;
 }
 .service-card{
-  background:rgba(255,255,255,0.3);
+  background:var(--card-fill);
   border:1px solid var(--bd-gold);
   border-radius:var(--r-card);
   padding:28px 24px;
   transition:border-color .2s,background .18s,transform .22s cubic-bezier(.34,1.56,.64,1);
 }
 .service-card:hover{
-  border-color:var(--ember);
-  background:rgba(255,255,255,.48);
+  border-color:var(--accent);
+  background:var(--card-fill-hi);
   transform:translateY(-4px);
 }
 .sc-icon{margin-bottom:16px}
 .sc-num{
   font-family:var(--font-m);font-size:10px;letter-spacing:.14em;
-  color:var(--ember);margin-bottom:6px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:6px;text-transform:uppercase;
 }
 .sc-title{
-  font-family:var(--font-h);font-weight:800;font-size:18px;
-  color:var(--indigo);letter-spacing:-.01em;margin-bottom:10px;line-height:1.2;
+  font-family:var(--font-h);font-weight:700;font-size:18px;
+  color:var(--text-h1);letter-spacing:-.01em;margin-bottom:10px;line-height:1.2;
 }
-.sc-desc{font-size:13px;color:var(--violet);line-height:1.65}
+.sc-desc{font-size:13px;color:var(--text-body);line-height:1.65}
 .sc-items{margin-top:14px;display:flex;flex-direction:column;gap:6px}
 .sc-item{
-  font-size:12px;color:var(--midv);padding-left:14px;position:relative;line-height:1.5;
+  font-size:12px;color:var(--text-muted);padding-left:14px;position:relative;line-height:1.5;
 }
 .sc-item::before{
   content:'';position:absolute;left:0;top:8px;
-  width:5px;height:5px;border-radius:50%;background:var(--ember);
+  width:5px;height:5px;border-radius:50%;background:var(--accent);
 }
 
 /* ── PRODUCTS ────────────────────────────────────────────────── */
-.products-section{background:var(--indigo)}
+.products-section{background:var(--bg-surface)}
 .products-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .product-card{
-  background:var(--violet);
+  background:var(--card-fill);
   border:1px solid var(--bd-dark);
   border-radius:14px;padding:36px 32px;
   transition:border-color .2s,transform .22s cubic-bezier(.34,1.56,.64,1);
 }
-.product-card:hover{border-color:var(--ember);transform:translateY(-4px)}
-.product-card.featured{border-color:rgba(232,66,10,.35)}
+.product-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.product-card.featured{border-color:rgba(245,200,66,.42)}
 .pc-badge{
   display:inline-block;font-family:var(--font-m);font-size:9px;
   letter-spacing:.14em;text-transform:uppercase;
-  background:rgba(232,66,10,.18);color:var(--ember);
-  border:1px solid rgba(232,66,10,.3);padding:3px 10px;
+  background:rgba(245,200,66,.16);color:var(--accent-bright);
+  border:1px solid rgba(245,200,66,.34);padding:3px 10px;
   border-radius:20px;margin-bottom:18px;
 }
 .pc-icon{margin-bottom:16px}
 .pc-title{
-  font-family:var(--font-h);font-weight:800;font-size:24px;
-  color:var(--gold);letter-spacing:-.01em;line-height:1.1;margin-bottom:8px;
+  font-family:var(--font-h);font-weight:700;font-size:24px;
+  color:var(--accent);letter-spacing:-.01em;line-height:1.1;margin-bottom:8px;
 }
 .pc-tagline{
   font-family:var(--font-m);font-size:10px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--ember);margin-bottom:14px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
 }
 .pc-problem{
-  font-size:13px;color:var(--palev);line-height:1.65;margin-bottom:16px;
-  padding:12px 14px;background:rgba(232,168,0,.06);
-  border-left:3px solid var(--ember);border-radius:0 6px 6px 0;
+  font-size:13px;color:var(--text-body);line-height:1.65;margin-bottom:16px;
+  padding:12px 14px;background:rgba(232,168,0,.07);
+  border-left:3px solid var(--accent);border-radius:0 6px 6px 0;
 }
 .pc-features{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
 .pc-feature{
   display:flex;align-items:flex-start;gap:10px;
-  font-size:13px;color:var(--palev);line-height:1.5;
+  font-size:13px;color:var(--text-body);line-height:1.5;
 }
 .pc-feature-dot{
-  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
   flex-shrink:0;margin-top:6px;
 }
 .pc-built{
-  font-family:var(--font-m);font-size:10px;color:var(--midv);
+  font-family:var(--font-m);font-size:10px;color:var(--text-muted);
   letter-spacing:.08em;padding-top:14px;border-top:1px solid rgba(232,168,0,.12);
 }
-.pc-built span{color:var(--ember)}
+.pc-built span{color:var(--accent)}
 
 /* ── WHO WE WORK WITH ────────────────────────────────────────── */
-.clients-section{background:var(--gold)}
+.clients-section{background:var(--bg-surface)}
 .clients-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
 }
 .client-card{
-  background:rgba(255,255,255,.3);border:1px solid var(--bd-gold);
+  background:var(--card-fill);border:1px solid var(--bd-gold);
   border-radius:var(--r-card);padding:28px 22px;
   transition:border-color .18s,background .18s,transform .22s cubic-bezier(.34,1.56,.64,1);
 }
-.client-card:hover{border-color:var(--ember);background:rgba(255,255,255,.48);transform:translateY(-3px)}
+.client-card:hover{border-color:var(--accent);background:var(--card-fill-hi);transform:translateY(-3px)}
 .cc-icon{margin-bottom:14px}
 .cc-title{
-  font-family:var(--font-h);font-weight:800;font-size:17px;
-  color:var(--indigo);margin-bottom:8px;letter-spacing:-.01em;
+  font-family:var(--font-h);font-weight:700;font-size:17px;
+  color:var(--text-h1);margin-bottom:8px;letter-spacing:-.01em;
 }
-.cc-desc{font-size:13px;color:var(--violet);line-height:1.65}
+.cc-desc{font-size:13px;color:var(--text-body);line-height:1.65}
 
 /* ── WHY DATA RONIN ──────────────────────────────────────────── */
-.why-section{background:var(--ink)}
+.why-section{background:var(--bg-deepest)}
 .why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .why-card{
-  border:1px solid rgba(232,168,0,.14);
+  border:1px solid rgba(232,168,0,.18);
   border-radius:var(--r-card);padding:24px 20px;
-  background:rgba(232,168,0,.05);
+  background:rgba(232,168,0,.06);
   transition:border-color .18s,background .18s;
 }
-.why-card:hover{border-color:rgba(232,168,0,.35);background:rgba(232,168,0,.09)}
+.why-card:hover{border-color:rgba(232,168,0,.42);background:rgba(232,168,0,.11)}
 .wc-icon{margin-bottom:12px}
 .wc-title{
   font-family:var(--font-b);font-weight:700;font-size:14px;
-  color:var(--gold);margin-bottom:6px;
+  color:var(--accent);margin-bottom:6px;
 }
-.wc-desc{font-size:13px;color:var(--palev);line-height:1.6}
+.wc-desc{font-size:13px;color:var(--text-body);line-height:1.6}
 
 /* ── CONTACT ─────────────────────────────────────────────────── */
 .contact-section{
-  background:var(--gold);
+  background:var(--bg-surface);
   text-align:center;padding:96px 40px;
 }
 .contact-inner{max-width:680px;margin:0 auto}
 .contact-h2{
   font-family:var(--font-d);font-weight:800;font-size:clamp(32px,4vw,52px);
-  color:var(--indigo);letter-spacing:-.02em;line-height:1.05;margin-bottom:18px;
+  color:var(--text-h1);letter-spacing:-.03em;line-height:1.05;margin-bottom:18px;
 }
-.contact-h2 em{color:var(--ember);font-style:normal}
-.contact-body{font-size:16px;color:var(--violet);margin-bottom:36px;line-height:1.7}
+.contact-h2 em{color:var(--accent);font-style:normal}
+.contact-body{font-size:16px;color:var(--text-body);margin-bottom:36px;line-height:1.7}
 .contact-email{
   display:inline-flex;align-items:center;gap:10px;
   font-family:var(--font-m);font-size:15px;font-weight:700;
-  color:var(--indigo);letter-spacing:.04em;
-  background:rgba(255,255,255,.35);border:2px solid rgba(16,15,24,.18);
+  color:var(--text-h1);letter-spacing:.04em;
+  background:rgba(255,255,255,.05);border:2px solid rgba(232,168,0,.38);
   padding:14px 28px;border-radius:var(--r-btn);
   transition:background .2s,border-color .2s,transform .15s;
   margin-bottom:24px;
 }
-.contact-email:hover{background:var(--indigo);color:var(--gold);border-color:var(--indigo);transform:translateY(-2px)}
+.contact-email:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:translateY(-2px)}
 
 /* ── FOOTER ──────────────────────────────────────────────────── */
 footer{
-  background:var(--ink);padding:48px 40px 32px;
+  background:var(--bg-deepest);padding:48px 40px 32px;
 }
 .footer-inner{
   max-width:1160px;margin:0 auto;
@@ -489,18 +514,18 @@ footer{
   align-items:start;
 }
 .footer-logo svg{height:36px;width:auto}
-.footer-tagline{font-size:12px;color:var(--palev);margin-top:8px;font-family:var(--font-m);letter-spacing:.04em}
+.footer-tagline{font-size:12px;color:var(--text-muted);margin-top:8px;font-family:var(--font-m);letter-spacing:.04em}
 .footer-links{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 .footer-link{
-  font-size:12px;color:var(--palev);letter-spacing:.04em;
+  font-size:12px;color:var(--text-muted);letter-spacing:.04em;
   transition:color .2s;
 }
-.footer-link:hover{color:var(--gold)}
+.footer-link:hover{color:var(--accent)}
 .footer-bottom{
   max-width:1160px;margin:28px auto 0;
-  padding-top:20px;border-top:1px solid rgba(232,168,0,.1);
+  padding-top:20px;border-top:1px solid rgba(232,168,0,.14);
   display:flex;justify-content:space-between;align-items:center;
-  font-size:11px;color:var(--cream);font-family:var(--font-m);
+  font-size:11px;color:var(--text-muted);font-family:var(--font-m);
   letter-spacing:.06em;flex-wrap:wrap;gap:8px;
 }
 
@@ -510,11 +535,11 @@ footer{
   .nav-links{display:none}
   .nav-links.open{
     display:flex;flex-direction:column;align-items:flex-start;gap:16px;
-    position:fixed;inset:0;background:var(--indigo);
+    position:fixed;inset:0;background:var(--bg-deepest);
     padding:80px 32px 40px;z-index:99;
   }
-  .nav-links.open .nav-link{color:var(--cream);font-size:18px}
-  .nav-links.open .nav-cta{background:var(--ember);color:var(--cream)}
+  .nav-links.open .nav-link{color:var(--text-h1);font-size:18px}
+  .nav-links.open .nav-cta{background:var(--accent);color:var(--on-accent)}
   .hamburger{display:flex}
   .hero-content{grid-template-columns:1fr;gap:40px;padding:100px 20px 60px}
   .hero-panel{display:none}
@@ -528,11 +553,72 @@ footer{
   .footer-bottom{flex-direction:column;align-items:flex-start}
 }
 
-/* ── ICON HELPERS ────────────────────────────────────────────── */
-.icon-gold{stroke:#E8A800}
-.icon-ember{stroke:#E8420A}
-.icon-indigo{stroke:#1C1A2E}
-.icon-cream{stroke:#FFF6E0}
+/* ── LIGHT BANDS (Pure White) ─────────────────────────────────
+   Gold #E8A800 is only 2.10:1 on white, so every accent inside a
+   light band switches to Deep Brass #7A5600 (6.65:1). No gold text
+   on white anywhere. */
+.services-section.light-band,
+.contact-section.light-band{background:var(--bg-light)}
+
+.light-band .section-eye{color:var(--on-light-accent)}
+.light-band .section-h2{color:var(--text-on-light-h)}
+.light-band .section-h2 em{color:var(--on-light-accent)}
+.light-band .section-lead{color:var(--text-on-light-b)}
+
+/* Service cards on cream */
+.light-band .service-card{
+  background:var(--card-on-light);
+  border-color:var(--bd-on-light);
+}
+.light-band .service-card:hover{
+  border-color:var(--on-light-accent);
+  background:var(--card-on-light-hi);
+}
+.light-band .sc-num{color:var(--on-light-accent)}
+.light-band .sc-title{color:var(--text-on-light-h)}
+.light-band .sc-desc{color:var(--text-on-light-b)}
+.light-band .sc-item{color:var(--text-on-light-m)}
+.light-band .sc-item::before{background:var(--on-light-accent)}
+.light-band .sc-icon svg{stroke:var(--on-light-accent)}
+
+/* Contact block on cream */
+.light-band .contact-h2{color:var(--text-on-light-h)}
+.light-band .contact-h2 em{color:var(--on-light-accent)}
+.light-band .contact-body{color:var(--text-on-light-b)}
+.light-band .contact-email{
+  color:var(--text-on-light-h);
+  background:var(--card-on-light);
+  border-color:rgba(10,20,54,.28);
+}
+.light-band .contact-email:hover{
+  background:var(--text-on-light-h);
+  color:var(--accent);
+  border-color:var(--text-on-light-h);
+}
+/* Primary button inverts on cream: navy plate, gold label (8.60:1) */
+.light-band .btn-primary{
+  background:var(--text-on-light-h);
+  color:var(--accent);
+}
+.light-band .btn-primary:hover{
+  background:var(--bg-primary);
+  color:var(--accent-bright);
+}
+.light-band .btn-outline{
+  color:var(--text-on-light-h);
+  border-color:var(--text-on-light-h);
+}
+.light-band .btn-outline:hover{
+  background:var(--text-on-light-h);
+  color:var(--accent);
+  border-color:var(--text-on-light-h);
+}
+
+/* ── ICON HELPERS ─────────────────────────────────────────── */
+.icon-gold{stroke:var(--accent)}
+.icon-ember{stroke:var(--accent-bright)}
+.icon-indigo{stroke:var(--accent)}
+.icon-cream{stroke:var(--text-h1)}
 </style>
 </head>
 <body>
@@ -603,15 +689,15 @@ footer{
     -->
     <svg height="48" viewBox="0 0 290 48" xmlns="http://www.w3.org/2000/svg">
       <g transform="scale(0.3034) translate(-81,-277)">
-        <path fill="#E8420A" d="M201.277,299.442 L186.867,285.032 L172.452,299.447 L186.862,313.857 Z"/>
-        <path fill="#E8420A" d="M252.356,302.150 L186.861,367.655 L121.367,302.150 C115.957,296.751 115.957,287.984 121.367,282.574 L125.991,277.950 L186.861,338.831 L247.731,277.950 L252.356,282.574 C257.766,287.984 257.766,296.751 252.356,302.150 Z"/>
-        <path fill="#E8420A" d="M147.172,353.547 L106.943,393.776 C100.692,400.027 90.556,400.027 84.304,393.776 L81.217,390.689 L132.771,339.134 Z"/>
-        <path fill="#E8420A" d="M186.862,393.228 L168.248,374.615 C162.308,368.674 152.677,368.674 146.737,374.614 L143.081,378.269 L186.862,422.049 L230.643,378.268 L226.989,374.614 C221.049,368.673 211.417,368.673 205.476,374.614 Z"/>
-        <path fill="#E8420A" d="M292.518,390.689 L289.431,393.776 C283.179,400.027 273.043,400.027 266.791,393.776 L226.552,353.536 L240.964,339.124 Z"/>
+        <path fill="#E8A800" d="M201.277,299.442 L186.867,285.032 L172.452,299.447 L186.862,313.857 Z"/>
+        <path fill="#E8A800" d="M252.356,302.150 L186.861,367.655 L121.367,302.150 C115.957,296.751 115.957,287.984 121.367,282.574 L125.991,277.950 L186.861,338.831 L247.731,277.950 L252.356,282.574 C257.766,287.984 257.766,296.751 252.356,302.150 Z"/>
+        <path fill="#E8A800" d="M147.172,353.547 L106.943,393.776 C100.692,400.027 90.556,400.027 84.304,393.776 L81.217,390.689 L132.771,339.134 Z"/>
+        <path fill="#E8A800" d="M186.862,393.228 L168.248,374.615 C162.308,368.674 152.677,368.674 146.737,374.614 L143.081,378.269 L186.862,422.049 L230.643,378.268 L226.989,374.614 C221.049,368.673 211.417,368.673 205.476,374.614 Z"/>
+        <path fill="#E8A800" d="M292.518,390.689 L289.431,393.776 C283.179,400.027 273.043,400.027 266.791,393.776 L226.552,353.536 L240.964,339.124 Z"/>
       </g>
       <!-- Text starts at x=80 — 16px clear gap after icon's rightmost edge (~64px) -->
-      <text x="80" y="23" font-family="'Unbounded',sans-serif" font-weight="800" font-size="19" fill="#1C1A2E" letter-spacing="-0.5">Data Ronin</text>
-      <text x="81" y="40" font-family="'Space Mono',monospace" font-weight="700" font-size="10" fill="#E8420A" letter-spacing="2.8">DATA DESIGN AI</text>
+      <text x="80" y="23" font-family="'Bricolage Grotesque',Georgia,serif" font-weight="800" font-size="19" fill="#FFF6E0" letter-spacing="-0.5">Data Ronin</text>
+      <text x="81" y="40" font-family="'IBM Plex Mono',monospace" font-weight="700" font-size="10" fill="#E8A800" letter-spacing="2.8">DATA DESIGN AI</text>
     </svg>
   </a>
   <div class="nav-links" id="navLinks">
@@ -689,7 +775,7 @@ footer{
         </div>
         <div class="hp-service">
           <div class="hp-icon">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
             </svg>
           </div>
@@ -752,7 +838,7 @@ footer{
 </div>
 
 <!-- ══ SERVICES ═════════════════════════════════════════════════ -->
-<section class="services-section" id="services">
+<section class="services-section light-band" id="services">
   <div class="container">
     <div class="reveal">
       <div class="section-eye">What we do</div>
@@ -763,7 +849,7 @@ footer{
 
       <div class="service-card reveal reveal-d1">
         <div class="sc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/>
             <path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
           </svg>
@@ -780,7 +866,7 @@ footer{
 
       <div class="service-card reveal reveal-d2">
         <div class="sc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <ellipse cx="12" cy="5" rx="9" ry="3"/>
             <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
             <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
@@ -798,7 +884,7 @@ footer{
 
       <div class="service-card reveal reveal-d3">
         <div class="sc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1C1A2E" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8A800" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
             <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
           </svg>
@@ -815,7 +901,7 @@ footer{
 
       <div class="service-card reveal reveal-d4">
         <div class="sc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
           </svg>
         </div>
@@ -831,7 +917,7 @@ footer{
 
       <div class="service-card reveal reveal-d5">
         <div class="sc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1C1A2E" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8A800" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
         </div>
@@ -847,7 +933,7 @@ footer{
 
       <div class="service-card reveal reveal-d6">
         <div class="sc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/>
             <path d="M6 21V9a9 9 0 0 0 9 9"/>
           </svg>
@@ -864,7 +950,7 @@ footer{
 
       <div class="service-card reveal reveal-d1">
         <div class="sc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1C1A2E" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8A800" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
             <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
@@ -896,7 +982,7 @@ footer{
 
       <div class="client-card reveal reveal-d1">
         <div class="cc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
           </svg>
         </div>
@@ -906,7 +992,7 @@ footer{
 
       <div class="client-card reveal reveal-d2">
         <div class="cc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1C1A2E" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8A800" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
             <path d="M12 9v4M12 17h.01"/>
           </svg>
@@ -917,7 +1003,7 @@ footer{
 
       <div class="client-card reveal reveal-d3">
         <div class="cc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="4" width="16" height="16" rx="2"/>
             <rect x="9" y="9" width="6" height="6"/>
             <path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/>
@@ -935,9 +1021,9 @@ footer{
 <section class="why-section" id="why">
   <div class="container">
     <div class="reveal">
-      <div class="section-eye" style="color:var(--ember)">Why Data Ronin</div>
-      <h2 class="section-h2" style="color:var(--cream)">Built for real businesses.<br><em>Not science experiments.</em></h2>
-      <p class="section-lead" style="color:var(--palev)">Five reasons our clients keep coming back — and referring their networks.</p>
+      <div class="section-eye">Why Data Ronin</div>
+      <h2 class="section-h2">Built for real businesses.<br><em>Not science experiments.</em></h2>
+      <p class="section-lead">Five reasons our clients keep coming back — and referring their networks.</p>
     </div>
     <div class="why-grid">
 
@@ -954,7 +1040,7 @@ footer{
 
       <div class="why-card reveal reveal-d2">
         <div class="wc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
         </div>
@@ -975,7 +1061,7 @@ footer{
 
       <div class="why-card reveal reveal-d4">
         <div class="wc-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
           </svg>
         </div>
@@ -999,7 +1085,7 @@ footer{
 </section>
 
 <!-- ══ CONTACT ══════════════════════════════════════════════════ -->
-<section class="contact-section" id="contact">
+<section class="contact-section light-band" id="contact">
   <div class="contact-inner">
     <div class="reveal">
       <div class="section-eye" style="text-align:center">Get started</div>
@@ -1032,8 +1118,8 @@ footer{
             <path fill="#E8A800" d="M186.862,393.228 L168.248,374.615 C162.308,368.674 152.677,368.674 146.737,374.614 L143.081,378.269 L186.862,422.049 L230.643,378.268 L226.989,374.614 C221.049,368.673 211.417,368.673 205.476,374.614 Z"/>
             <path fill="#E8A800" d="M292.518,390.689 L289.431,393.776 C283.179,400.027 273.043,400.027 266.791,393.776 L226.552,353.536 L240.964,339.124 Z"/>
           </g>
-          <text x="48" y="15" font-family="'Unbounded',sans-serif" font-weight="800" font-size="14" fill="#FFF6E0" letter-spacing="-0.2">Data Ronin</text>
-          <text x="49" y="28" font-family="'Space Mono',monospace" font-weight="700" font-size="6.5" fill="#E8420A" letter-spacing="1.4">DATA DESIGN AI</text>
+          <text x="48" y="15" font-family="'Bricolage Grotesque',Georgia,serif" font-weight="800" font-size="14" fill="#FFF6E0" letter-spacing="-0.2">Data Ronin</text>
+          <text x="49" y="28" font-family="'IBM Plex Mono',monospace" font-weight="700" font-size="6.5" fill="#E8A800" letter-spacing="1.4">DATA DESIGN AI</text>
         </svg>
       </div>
       <p class="footer-tagline">AI / Data Agency · Austin, Texas · www.dataronin.ai</p>
