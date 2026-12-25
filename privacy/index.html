@@ -150,20 +150,24 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
   <div class="container">
     <div class="section-eye">Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: July 10, 2026</p>
+    <p class="updated">Last updated: December 24, 2026</p>
   </div>
 </header>
 
 <div class="container">
   <div class="prose">
     <h2>The short version</h2>
-    <p>This website collects almost nothing. There are no contact forms, no cookies set by us, no analytics trackers, and no advertising pixels. If you email us, we keep the correspondence. That's essentially it.</p>
+    <p>This website collects very little. There are no cookies set by us, no analytics trackers, and no advertising pixels. If you use the chat, book a call, leave a message, or email us, we get what you send. That's essentially it.</p>
 
     <h2>Who we are</h2>
     <p>Data Ronin is an AI and data services agency based in Austin, Texas. You can reach us at <a href="mailto:roger@dataronin.ai">roger@dataronin.ai</a>.</p>
 
     <h2>Information we collect</h2>
     <ul>
+      <li><strong>Chat questions.</strong> The chat on this site is an AI assistant, not a person. What you type in it goes to Anthropic, the company that makes Claude, to write the answer. We don't save your questions. Anthropic doesn't use them to train its models by default, and it deletes them within 30 days unless its policies or the law require longer. See <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noopener">how long Anthropic keeps data</a>. Please don't put sensitive details in the chat.</li>
+      <li><strong>Call bookings.</strong> If you book a call in the chat, we ask for your name and email, and your company and topic if you want to add them. We use them to set up and hold the call. They're saved in our Google Calendar and email. The booking form isn't sent to Anthropic.</li>
+      <li><strong>Messages.</strong> If you leave a message in the chat, we ask for your name and email, and your company if you want to add it. We use them to reply to you. The message comes to us by email. The message form isn't sent to Anthropic.</li>
+      <li><strong>Chat limits.</strong> To stop misuse, the chat turns your IP address into a scrambled code that changes every day, and counts messages against it. We clear old codes as new messages come in. The chat runs on Supabase, which may also log technical data such as IP addresses. See <a href="https://supabase.com/privacy" rel="noopener">Supabase's privacy policy</a>.</li>
       <li><strong>Email correspondence.</strong> If you contact us by email, we receive your email address and whatever you choose to send. We use it to respond to you and to conduct business you've asked us about.</li>
       <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages (operated by GitHub, Inc.). Like most web hosts, GitHub may log technical data such as IP addresses for security and operational purposes. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</li>
       <li><strong>Web fonts.</strong> This site loads fonts from Google Fonts, which means your browser makes a request to Google's servers when the page loads. See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</li>
@@ -177,7 +181,7 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
     </ul>
 
     <h2>How long we keep information</h2>
-    <p>We retain email correspondence for as long as reasonably needed for the business relationship, legal compliance, and record-keeping, and then delete it.</p>
+    <p>We retain call bookings, messages and email correspondence for as long as reasonably needed for the business relationship, legal compliance, and record-keeping, and then delete it.</p>
 
     <h2>Your rights</h2>
     <p>Depending on where you live, you may have rights to access, correct, or delete personal information we hold about you. Email us at <a href="mailto:roger@dataronin.ai">roger@dataronin.ai</a> and we'll handle your request.</p>
@@ -210,5 +214,6 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
   </div>
 </footer>
 
+<script src="/chat.js" data-api="https://lxthtswfddzferdlswxd.supabase.co/functions/v1/site-chat" defer></script>
 </body>
 </html>
