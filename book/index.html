@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a call — Data Ronin</title>
+<meta name="description" content="Pick a time for a 30-minute call with Data Ronin. No hard sell. Just an honest conversation about what AI can do for your business.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Colors, fonts, menu, buttons and footer below are copied from the homepage. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+img,svg{display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font:inherit}
+:root{
+  /* Option B2 — Sovereign Deep. Contrast measured against --bg-primary. */
+  --bg-primary:   #122A66;  /* Sovereign Deep                 */
+  --bg-surface:   #193676;  /* Regent lift                    */
+  --bg-deepest:   #0A1436;  /* Footer, nav scrim, deep bands   */
+  --text-h1:      #FFF6E0;  /* 12.60:1  AAA                   */
+  --text-body:    #B9C4E8;  /*  7.83:1  AAA                   */
+  --text-muted:   #A5B2DA;  /*  6.44:1  AA+                   */
+  --accent:       #E8A800;  /*  6.48:1  AA+                   */
+  --accent-bright:#F5C842;  /*  8.54:1  AAA                   */
+  --on-accent:    #0A1436;  /*  8.60:1  AAA  text on gold      */
+  --on-light-accent:#7A5600;/* Deep Brass on white    6.65:1   */
+
+  /* Light bands — contrast measured against --bg-light #FFF6E0  */
+  --bg-light:        #FFFFFF;  /* Pure white surface            */
+  --text-on-light-h: #0A1436;  /* 18.01:1  AAA  headings        */
+  --text-on-light-b: #122A66;  /* 13.56:1  AAA  body            */
+  --text-on-light-m: #4A5A8C;  /*  6.71:1  AA+  muted           */
+  --card-on-light:   rgba(10,20,54,0.040);
+  --card-on-light-hi:rgba(10,20,54,0.075);
+  --bd-on-light:     rgba(10,20,54,0.14);
+
+  /* Legacy aliases — kept so untouched rules still resolve.   */
+  --gold:   var(--accent);
+  --cream:  var(--text-h1);
+  --palev:  var(--text-body);
+  --violet: var(--text-body);
+  --midv:   var(--text-muted);
+  --indigo: var(--bg-surface);
+  --ink:    var(--bg-deepest);
+  --ember:  var(--accent-bright);
+
+  --card-fill:      rgba(255,255,255,0.045);
+  --card-fill-hi:   rgba(255,255,255,0.075);
+  --bd-gold: rgba(232,168,0,0.16);
+  --bd-dark: rgba(232,168,0,0.18);
+
+  --font-d: 'Bricolage Grotesque',Georgia,serif;
+  --font-h: 'Bricolage Grotesque',Georgia,serif;
+  --font-b: 'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;
+  --font-m: 'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  --r-btn: 6px;
+  --r-card: 10px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-primary);
+  color:var(--text-body);
+  font-family:var(--font-b);
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 40px;
+  transition:background .3s,backdrop-filter .3s,box-shadow .3s;
+}
+nav.scrolled{
+  background:rgba(10,20,54,0.94);
+  backdrop-filter:blur(8px);
+  box-shadow:0 1px 0 rgba(232,168,0,0.16);
+}
+.nav-logo svg{height:48px;width:auto}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-link{
+  font-family:var(--font-b);font-weight:600;font-size:13px;
+  color:var(--text-h1);letter-spacing:.04em;
+  position:relative;padding-bottom:2px;
+  transition:color .2s;
+}
+.nav-link::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--accent);
+  transform:scaleX(0);transform-origin:center;
+  transition:transform .25s cubic-bezier(.4,0,.2,1);
+}
+.nav-link:hover{color:var(--accent-bright)}
+.nav-link:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-family:var(--font-b);font-weight:700;font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:var(--accent);color:var(--on-accent);
+  padding:9px 20px;border-radius:var(--r-btn);
+  transition:background .2s,color .2s,transform .15s;
+  animation:nav-cta-pulse 3s ease-in-out infinite;
+}
+@keyframes nav-cta-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(232,168,0,.45)}
+  70%{box-shadow:0 0 0 8px rgba(232,168,0,0)}
+}
+.nav-cta:hover{background:var(--accent-bright);color:var(--on-accent);animation:none;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--text-h1);border-radius:2px;transition:.3s}
+
+
+.btn-primary{
+  font-family:var(--font-b);font-weight:700;font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:var(--accent);color:var(--on-accent);
+  padding:12px 28px;border-radius:var(--r-btn);
+  transition:background .2s,color .2s,transform .15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary:hover{background:var(--accent-bright);color:var(--on-accent);transform:translateY(-1px)}
+.btn-primary .arrow{transition:transform .2s}
+.btn-primary:hover .arrow{transform:translateX(4px)}
+.section-eye{
+  font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+.container{max-width:1160px;margin:0 auto}
+footer{
+  background:var(--bg-deepest);padding:48px 40px 32px;
+}
+.footer-inner{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto;gap:40px;
+  align-items:start;
+}
+.footer-logo svg{height:36px;width:auto}
+.footer-tagline{font-size:12px;color:var(--text-muted);margin-top:8px;font-family:var(--font-m);letter-spacing:.04em}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.footer-link{
+  font-size:12px;color:var(--text-muted);letter-spacing:.04em;
+  transition:color .2s;
+}
+.footer-link:hover{color:var(--accent)}
+.footer-bottom{
+  max-width:1160px;margin:28px auto 0;
+  padding-top:20px;border-top:1px solid rgba(232,168,0,.14);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--text-muted);font-family:var(--font-m);
+  letter-spacing:.06em;flex-wrap:wrap;gap:8px;
+}
+
+
+/* ── BOOKING PAGE ────────────────────────────────────────────── */
+nav{background:rgba(10,20,54,0.94)}
+.hamburger{position:relative;z-index:101}
+.book{padding:132px 40px 88px}
+.book-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:36px}
+.book h1{
+  font-family:var(--font-d);font-weight:800;font-size:clamp(38px,5vw,60px);
+  color:var(--text-h1);letter-spacing:-.03em;line-height:1.05;
+}
+.book h1 em{color:var(--accent);font-style:normal}
+.book-lead{font-size:17px;color:var(--text-body);line-height:1.7;max-width:52ch}
+.book-lead strong{color:var(--text-h1);font-weight:600}
+/* The white panel that holds Google's calendar */
+.cal{background:var(--bg-light);border-radius:var(--r-card);border-top:4px solid var(--accent);overflow:hidden;min-height:600px}
+/* Tall enough to show a whole day of times without a second scroll bar */
+.cal iframe{display:block;width:100%;height:1180px;border:0}
+.book-alt{margin-top:24px;font-size:15px;color:var(--text-body)}
+.book-alt a{color:var(--accent-bright);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent-bright);outline-offset:3px}
+@media(max-width:900px){
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+    position:fixed;inset:0;height:100vh;background:var(--bg-deepest);
+    padding:80px 32px 40px;z-index:99;
+  }
+  .nav-links.open .nav-link{font-size:18px}
+  .hamburger{display:flex}
+  .book{padding:108px 20px 64px}
+  .book-head{grid-template-columns:1fr}
+  footer{padding:48px 20px 32px}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-links{gap:16px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+/* Google stacks its month and times on a phone, so it needs more height */
+@media(max-width:600px){.cal iframe{height:1690px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="../" class="nav-logo" aria-label="Data Ronin home">
+    <svg height="48" viewBox="0 0 290 48" xmlns="http://www.w3.org/2000/svg">
+      <g transform="scale(0.3034) translate(-81,-277)">
+        <path fill="#E8A800" d="M201.277,299.442 L186.867,285.032 L172.452,299.447 L186.862,313.857 Z"/>
+        <path fill="#E8A800" d="M252.356,302.150 L186.861,367.655 L121.367,302.150 C115.957,296.751 115.957,287.984 121.367,282.574 L125.991,277.950 L186.861,338.831 L247.731,277.950 L252.356,282.574 C257.766,287.984 257.766,296.751 252.356,302.150 Z"/>
+        <path fill="#E8A800" d="M147.172,353.547 L106.943,393.776 C100.692,400.027 90.556,400.027 84.304,393.776 L81.217,390.689 L132.771,339.134 Z"/>
+        <path fill="#E8A800" d="M186.862,393.228 L168.248,374.615 C162.308,368.674 152.677,368.674 146.737,374.614 L143.081,378.269 L186.862,422.049 L230.643,378.268 L226.989,374.614 C221.049,368.673 211.417,368.673 205.476,374.614 Z"/>
+        <path fill="#E8A800" d="M292.518,390.689 L289.431,393.776 C283.179,400.027 273.043,400.027 266.791,393.776 L226.552,353.536 L240.964,339.124 Z"/>
+      </g>
+      <text x="80" y="23" font-family="'Bricolage Grotesque',Georgia,serif" font-weight="800" font-size="19" fill="#FFF6E0" letter-spacing="-0.5">Data Ronin</text>
+      <text x="81" y="40" font-family="'IBM Plex Mono',monospace" font-weight="700" font-size="10" fill="#E8A800" letter-spacing="2.8">DATA DESIGN AI</text>
+    </svg>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="../#services" class="nav-link">Services</a>
+    <a href="../partners/" class="nav-link">Partners</a>
+    <a href="../#clients" class="nav-link">Who We Help</a>
+    <a href="../#why" class="nav-link">Why Us</a>
+    <a href="../#contact" class="nav-cta">Let's Talk <span class="arrow">→</span></a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="book">
+  <div class="container">
+    <div class="book-head">
+      <div>
+        <div class="section-eye">Book a call</div>
+        <h1>Pick a time <em>to talk.</em></h1>
+      </div>
+      <p class="book-lead"><strong>30 minutes with Roger Mendoza, founder.</strong> No hard sell. Just an honest conversation about what AI can do for your business.</p>
+    </div>
+
+    <div class="cal">
+      <!-- Google Calendar Appointment Scheduling begin -->
+      <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1oKKS-LPNjjyfbnKbv7J35cBxJMp0Y1FnjK7tEMOOFW89qE-idIK_Q1-pF6IMM-jgPaJ6r8VVJ?gv=true" title="Choose a time for a 30-minute call" style="border: 0" width="100%" height="600" frameborder="0"></iframe>
+      <!-- end Google Calendar Appointment Scheduling -->
+    </div>
+
+    <p class="book-alt">No time that works? Email <a href="mailto:roger@dataronin.ai">roger@dataronin.ai</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner container">
+    <div>
+      <div class="footer-logo">
+        <svg height="40" viewBox="0 0 250 36" xmlns="http://www.w3.org/2000/svg">
+          <g transform="scale(0.22) translate(-78,-274)">
+            <path fill="#E8A800" d="M201.277,299.442 L186.867,285.032 L172.452,299.447 L186.862,313.857 Z"/>
+            <path fill="#E8A800" d="M252.356,302.150 L186.861,367.655 L121.367,302.150 C115.957,296.751 115.957,287.984 121.367,282.574 L125.991,277.950 L186.861,338.831 L247.731,277.950 L252.356,282.574 C257.766,287.984 257.766,296.751 252.356,302.150 Z"/>
+            <path fill="#E8A800" d="M147.172,353.547 L106.943,393.776 C100.692,400.027 90.556,400.027 84.304,393.776 L81.217,390.689 L132.771,339.134 Z"/>
+            <path fill="#E8A800" d="M186.862,393.228 L168.248,374.615 C162.308,368.674 152.677,368.674 146.737,374.614 L143.081,378.269 L186.862,422.049 L230.643,378.268 L226.989,374.614 C221.049,368.673 211.417,368.673 205.476,374.614 Z"/>
+            <path fill="#E8A800" d="M292.518,390.689 L289.431,393.776 C283.179,400.027 273.043,400.027 266.791,393.776 L226.552,353.536 L240.964,339.124 Z"/>
+          </g>
+          <text x="48" y="15" font-family="'Bricolage Grotesque',Georgia,serif" font-weight="800" font-size="14" fill="#FFF6E0" letter-spacing="-0.2">Data Ronin</text>
+          <text x="49" y="28" font-family="'IBM Plex Mono',monospace" font-weight="700" font-size="6.5" fill="#E8A800" letter-spacing="1.4">DATA DESIGN AI</text>
+        </svg>
+      </div>
+      <p class="footer-tagline">AI / Data Agency · Austin, Texas · www.dataronin.ai</p>
+    </div>
+    <div class="footer-links">
+      <a href="../#services" class="footer-link">Services</a>
+      <a href="../partners/" class="footer-link">Partners</a>
+      <a href="../#clients" class="footer-link">Who We Help</a>
+      <a href="../#why" class="footer-link">Why Us</a>
+      <a href="../security/" class="footer-link">Security</a>
+      <a href="../privacy/" class="footer-link">Privacy</a>
+      <a href="../terms/" class="footer-link">Terms</a>
+      <a href="mailto:roger@dataronin.ai" class="footer-link">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>© 2026 Data Ronin. All rights reserved.</span>
+    <span>roger@dataronin.ai · Austin TX</span>
+  </div>
+</footer>
+
+<script>
+// Opens and closes the menu on phones
+const burger=document.getElementById('hamburger');
+const links=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{
+  burger.setAttribute('aria-expanded',links.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
