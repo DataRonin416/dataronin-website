@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Security — Data Ronin</title>
-<meta name="description" content="How Data Ronin handles client data: scoped permissions, isolated execution, complete audit logging, NDA readiness, and a named subprocessor list.">
+<meta name="description" content="How Data Ronin handles client data: limited access, human approval, business AI accounts and clear paperwork.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,7 +172,6 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
     </a>
     <div class="nav-links">
       <a href="../#services" class="nav-link">Services</a>
-      <a href="../partners/" class="nav-link">Partners</a>
       <a href="./" class="nav-link" style="font-weight:700">Security</a>
       <a href="mailto:roger@dataronin.ai" class="nav-cta">Let's Talk <span>→</span></a>
     </div>
@@ -183,8 +182,8 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
 <header class="hero">
   <div class="container">
     <div class="section-eye">Security &amp; Trust</div>
-    <h1>Built for the <em>examiner</em> in the room.</h1>
-    <p class="lead">We work with businesses in regulated and high-stakes environments. That shapes every engineering and process decision we make — from which AI frameworks we refuse to use, to how client credentials are handled, to what happens to your data when an engagement ends.</p>
+    <h1>Careful with <em>your data.</em></h1>
+    <p class="lead">Here is how we handle access, approvals and your data, from the first call to the end of the project.</p>
   </div>
 </header>
 
@@ -192,16 +191,16 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
 <section class="dark">
   <div class="container">
     <div class="section-eye">AI agent safety</div>
-    <h2>Controlled, auditable <em>boundaries.</em></h2>
-    <p class="lead">Autonomous agents are powerful — and dangerous when deployed carelessly. We deliberately avoid permissive agent frameworks with known prompt-injection exposure and internet-exposed deployment patterns.</p>
+    <h2>Clear limits on <em>what AI can do.</em></h2>
+    <p class="lead">AI workflows can act on their own, so we set limits before anything runs.</p>
     <div class="grid g3">
-      <div class="card"><div class="num">01</div><h3>Scoped permissions</h3><p>Every agent runs with the minimum access needed for its task. No blanket system access, no standing root privileges.</p></div>
-      <div class="card"><div class="num">02</div><h3>Isolated execution</h3><p>Agent workloads run in isolated environments, separated from production systems and from each other.</p></div>
-      <div class="card"><div class="num">03</div><h3>Complete audit logging</h3><p>Every agent action is logged and reviewable. If an agent did it, there's a record of it.</p></div>
+      <div class="card"><div class="num">01</div><h3>Limited access</h3><p>Each workflow gets only the access it needs for its task.</p></div>
+      <div class="card"><div class="num">02</div><h3>Tested first</h3><p>We test each workflow on sample data before it works with your live systems.</p></div>
+      <div class="card"><div class="num">03</div><h3>A run history</h3><p>Workflows built in n8n keep a history of recent runs, so you can see what ran and when.</p></div>
     </div>
     <div class="grid g2">
-      <div class="card"><h3>Human in the loop</h3><p>Actions with business consequences — payments, external communications, data deletion — require human review before execution.</p></div>
-      <div class="card"><h3>Hardened model access</h3><p>We build on Claude and the Model Context Protocol, with private gateways so client data is never exposed to public training sets.</p></div>
+      <div class="card"><h3>Human in the loop</h3><p>Payments, outside messages and deletions wait for a person's approval.</p></div>
+      <div class="card"><h3>Business AI accounts</h3><p>We use business AI accounts that don't train on your data by default.</p></div>
     </div>
   </div>
 </section>
@@ -215,19 +214,19 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
       <div class="card">
         <h3>During an engagement</h3>
         <ul class="check">
-          <li>Data minimization — we access only what the engagement requires</li>
-          <li>Client-issued, least-privilege credentials; revocable by you at any time</li>
-          <li>Work performed in your environment and accounts wherever possible</li>
-          <li>No client data used to train models — ours or anyone else's</li>
+          <li>We access only what the project needs</li>
+          <li>You give us our logins and can remove them at any time</li>
+          <li>We work in your own accounts wherever possible</li>
+          <li>Your data isn't used to train AI models by default</li>
         </ul>
       </div>
       <div class="card">
         <h3>After an engagement</h3>
         <ul class="check">
-          <li>Credentials returned or revoked at closeout</li>
+          <li>Our access is removed when the project closes</li>
           <li>Client data returned or destroyed on request</li>
-          <li>Deliverables and IP transfer per the engagement agreement</li>
-          <li>Documentation handed off — no knowledge hostage-taking</li>
+          <li>Who owns the work is set out in our written agreement</li>
+          <li>You get the documentation</li>
         </ul>
       </div>
     </div>
@@ -238,11 +237,11 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
 <section class="dark">
   <div class="container">
     <div class="section-eye">Contractual readiness</div>
-    <h2>Paperwork <em>ready on day one.</em></h2>
+    <h2>Clear <em>paperwork.</em></h2>
     <div class="grid g3">
-      <div class="card"><h3>NDA-ready</h3><p>We execute mutual NDAs before discovery. Send us yours, or we'll provide one.</p></div>
-      <div class="card"><h3>Defined engagement terms</h3><p>Scope, deliverables, timelines, and service levels defined in writing before work begins.</p></div>
-      <div class="card"><h3>Founder accountability</h3><p>A PMP-certified founder owns every engagement end to end. One name on the line — not a rotating account team.</p></div>
+      <div class="card"><h3>NDA-ready</h3><p>We can sign a mutual NDA before we talk details. Send us yours.</p></div>
+      <div class="card"><h3>Defined engagement terms</h3><p>Scope, timeline and price are agreed in writing before work begins.</p></div>
+      <div class="card"><h3>One team accountable</h3><p>One team and one point of contact, from planning to training.</p></div>
     </div>
   </div>
 </section>
@@ -250,18 +249,9 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
 <!-- SUBPROCESSORS -->
 <section>
   <div class="container">
-    <div class="section-eye">Subprocessors</div>
-    <h2>Named partners. <em>No mystery labor.</em></h2>
-    <p class="lead">Delivery capacity beyond the founder is provided by named delivery partners, under confidentiality obligations, with US-based project oversight on every engagement. You always know who is doing the work.</p>
-    <table>
-      <thead><tr><th>Subprocessor</th><th>Role</th></tr></thead>
-      <tbody>
-        <tr><td class="k">SmartData</td><td>Delivery partner — engineering capacity</td></tr>
-        <tr><td class="k">Flexsin</td><td>Delivery partner — engineering capacity</td></tr>
-        <tr><td class="k">Techtek</td><td>Delivery partner — engineering capacity</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Engagement-specific subprocessor disclosures available on request. Clients are notified before any new subprocessor touches their work.</p>
+    <div class="section-eye">Access to your data</div>
+    <h2>Who can see <em>your data.</em></h2>
+    <p class="lead">Everyone who works on your project agrees to keep your data confidential and gets only the access their part needs.</p>
   </div>
 </section>
 
@@ -270,7 +260,7 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
   <div class="container">
     <div class="section-eye">Questions?</div>
     <h2>Ask us the <em>hard ones.</em></h2>
-    <p class="lead">Security questionnaires, diligence calls, architecture reviews — bring them. We'd rather answer hard questions up front than surprise you later.</p>
+    <p class="lead">Send us your security questions before you decide. We'd rather answer them up front than surprise you later.</p>
     <div class="btn-row" style="justify-content:center">
       <a class="btn-primary" href="mailto:roger@dataronin.ai?subject=Security%20Question">roger@dataronin.ai</a>
     </div>
@@ -284,7 +274,7 @@ footer{background:var(--bg-deepest);color:var(--text-muted)}
     </div>
     <div class="footer-links">
       <a href="../#services" class="footer-link">Services</a>
-      <a href="../partners/" class="footer-link">Partners</a>
+      <a href="../partners/" class="footer-link">Bank Services</a>
       <a href="./" class="footer-link">Security</a>
       <a href="../privacy/" class="footer-link">Privacy</a>
       <a href="../terms/" class="footer-link">Terms</a>
